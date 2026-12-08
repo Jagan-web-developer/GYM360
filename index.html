@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="GYM 360 — One Platform. Complete Gym Management. AI-powered fitness club, workouts, trainers, bookings, and member portal.">
+  <title>GYM 360 | One Platform. Complete Gym Management.</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-logo">GYM<span>360</span></div>
+  <div class="preloader-bar"><i></i></div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<header id="siteHeader">
+  <div class="container nav">
+    <a class="logo" href="#home"><span class="logo-dot"></span>GYM<span>360</span></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#facilities" data-i18n="nav_facilities">Facilities</a>
+      <a href="#workouts" data-i18n="nav_workouts">Workouts</a>
+      <a href="#trainers" data-i18n="nav_trainers">Trainers</a>
+      <a href="#schedule" data-i18n="nav_schedule">Schedule</a>
+      <a href="#membership" data-i18n="nav_plans">Plans</a>
+      <a href="#shop" data-i18n="nav_shop">Shop &amp; Services</a>
+      <a href="#contact" data-i18n="nav_join">Join</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn sm outline hidden" data-install-pwa>Install App</button>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+      <button class="icon-btn" id="themeToggleBtn" data-theme-toggle aria-label="Toggle theme">◐</button>
+      <button class="btn sm outline" id="cartBtn" title="Shopping Cart">🛒 <span id="cartCount">0</span></button>
+      <button class="btn sm outline" id="myPlanBtn">My Plan</button>
+      <div id="authArea">
+        <a class="btn sm" href="login.html" data-i18n="nav_login">Login</a>
+      </div>
+      <button class="menu" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="sandboxNotice" class="sandbox-notice hidden" role="status">SANDBOX MODE (Configure Supabase in config/env.js) — Demo data is saved in this browser only.</div>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge"><i></i> <span data-i18n="hero_badge">Train • Transform • Achieve</span></div>
+        <h1><span style="color:#eef5ef;background:none;-webkit-text-fill-color:#eef5ef" data-i18n="hero_title_1">Transform your</span><span data-i18n="hero_title_2">body</span></h1>
+        <p class="hero-lead" data-i18n="hero_lead">Stronger. Healthier. Happier. AI-powered gym management, workouts, nutrition, bookings, and live member portal in one unified SaaS platform.</p>
+        <div class="actions">
+          <a class="btn" href="#process" data-i18n="btn_start_journey">Start Your Journey →</a>
+          <a class="btn outline" href="#workouts" data-i18n="btn_explore_workouts">Explore Workouts</a>
+          <a class="btn outline" href="login.html">SaaS &amp; Role Portals →</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-head">
+          <div>
+            <div class="eyebrow" style="margin:0">Member Hub</div>
+            <strong style="font-size:17px">Live Club Overview</strong>
+          </div>
+          <span class="live-tag" id="clubStatusTag">● OPEN NOW</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-mini"><strong id="heroMemberCount" data-count="128">0</strong><span>Active Members</span></div>
+          <div class="stat-mini"><strong id="heroServiceCount" data-count="11">0</strong><span>Live Services &amp; Classes</span></div>
+        </div>
+        <div class="quick-steps">
+          <div class="q-step"><b>1</b><span>Check BMI &amp; create your personalized AI workout plan</span></div>
+          <div class="q-step"><b>2</b><span>Book Mon–Sun classes, Steam, Sauna, or PT slots</span></div>
+          <div class="q-step"><b>3</b><span>Activate membership &amp; get instant QR digital card</span></div>
+        </div>
+        <button class="btn" style="width:100%" id="buildPlanHeroBtn">Build My Fitness Plan →</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Kinetic Marquee -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>●</span> STRENGTH TRAINING</div>
+      <div class="marquee-item"><span>●</span> HIIT &amp; CARDIO</div>
+      <div class="marquee-item"><span>●</span> STEAM &amp; SAUNA RECOVERY</div>
+      <div class="marquee-item"><span>●</span> AI MOTION STUDIO</div>
+      <div class="marquee-item"><span>●</span> SOUTH INDIAN NUTRITION</div>
+      <div class="marquee-item"><span>●</span> STRENGTH TRAINING</div>
+      <div class="marquee-item"><span>●</span> HIIT &amp; CARDIO</div>
+      <div class="marquee-item"><span>●</span> STEAM &amp; SAUNA RECOVERY</div>
+      <div class="marquee-item"><span>●</span> AI MOTION STUDIO</div>
+      <div class="marquee-item"><span>●</span> SOUTH INDIAN NUTRITION</div>
+    </div>
+  </div>
+
+  <!-- Benefits -->
+  <div class="benefits">
+    <div class="container benefit-grid">
+      <div class="benefit" data-reveal><div class="benefit-icon"><i data-lucide="dumbbell"></i></div><div><strong>Powerful Workouts</strong><small>Structured strength splits</small></div></div>
+      <div class="benefit" data-reveal><div class="benefit-icon"><i data-lucide="heart-pulse"></i></div><div><strong>Better Health</strong><small>Guided BMI &amp; nutrition</small></div></div>
+      <div class="benefit" data-reveal><div class="benefit-icon"><i data-lucide="qr-code"></i></div><div><strong>QR Check-In</strong><small>Instant branch access</small></div></div>
+      <div class="benefit" data-reveal><div class="benefit-icon"><i data-lucide="sparkles"></i></div><div><strong>AI Intelligence</strong><small>Form demos &amp; smart plans</small></div></div>
+    </div>
+  </div>
+
+  <!-- Facilities -->
+  <section id="facilities">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">World-Class Infrastructure</div>
+        <h2>Gym <span>Facilities</span></h2>
+        <p>Multi-branch arena equipped with competition-grade strength rigs, recovery chambers, and smart tracking.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card trainer-card" data-reveal>
+          <div class="trainer-avatar"><i data-lucide="flame"></i></div>
+          <h3>Olympic Lifting &amp; Turf</h3>
+          <p class="muted">Calibrated plates, squat racks, sled turf, and biometric floor occupancy monitoring.</p>
+        </article>
+        <article class="card trainer-card" data-reveal>
+          <div class="trainer-avatar"><i data-lucide="waves"></i></div>
+          <h3>Steam, Sauna &amp; Lap Pool</h3>
+          <p class="muted">Book recovery chambers and temperature-controlled pool lanes directly from your portal.</p>
+        </article>
+        <article class="card trainer-card" data-reveal>
+          <div class="trainer-avatar"><i data-lucide="cpu"></i></div>
+          <h3>AI Form &amp; Progress Lab</h3>
+          <p class="muted">Interactive 16-exercise AI Motion Studio, body composition tracking, and custom diet plans.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Process -->
+  <section id="process" class="alt-bg">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">How GYM 360 works</div>
+        <h2>Complete <span>4-Step Process</span></h2>
+        <p>Every stage of your onboarding stays synchronized with the gym backend and your Member Portal.</p>
+      </div>
+      <div class="grid process-grid">
+        <article class="card process-step" data-reveal><div class="step-num">01</div><h3>Member Profile &amp; BMI</h3><p>Sign in and compute your BMI and recommended fitness track.</p><button class="btn sm outline" id="step1Btn">Open Profile →</button></article>
+        <article class="card process-step" data-reveal><div class="step-num">02</div><h3>Choose Your Program</h3><p>Explore Weight Training, Cardio, Yoga, or Strength splits.</p><a class="btn sm outline" href="#workouts">View Programs →</a></article>
+        <article class="card process-step" data-reveal><div class="step-num">03</div><h3>Book Weekly &amp; Add-on Slots</h3><p>Reserve Mon–Sun split sessions or dynamic club services.</p><a class="btn sm outline" href="#schedule">Book Schedule →</a></article>
+        <article class="card process-step" data-reveal><div class="step-num">04</div><h3>Activate Membership</h3><p>Pick a plan, apply coupons, and get your QR digital pass.</p><a class="btn sm outline" href="#membership">Select Plan →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workout Programs -->
+  <section id="workouts">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Find your routine</div>
+        <h2>Workout <span>Programs</span></h2>
+        <p>Click any program card to inspect exercises and activate it in your plan.</p>
+      </div>
+      <div class="grid programs">
+        <article class="card program-card" data-reveal data-prog="weight">
+          <div class="program-thumb"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80" alt="Weight training"><span class="program-tag">4 Days / Week</span></div>
+          <div class="program-body"><div><h3>Weight Training</h3><p>Progressive hypertrophy and compound lifts for lean muscle.</p></div><span class="program-link">Inspect Program →</span></div>
+        </article>
+        <article class="card program-card" data-reveal data-prog="cardio">
+          <div class="program-thumb"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=700&q=80" alt="Cardio"><span class="program-tag">High Burn</span></div>
+          <div class="program-body"><div><h3>Cardio &amp; HIIT</h3><p>Endurance circuits, intervals, and heart-health conditioning.</p></div><span class="program-link">Inspect Program →</span></div>
+        </article>
+        <article class="card program-card" data-reveal data-prog="yoga">
+          <div class="program-thumb"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80" alt="Yoga"><span class="program-tag">Mobility</span></div>
+          <div class="program-body"><div><h3>Yoga &amp; Flow</h3><p>Flexibility, posture alignment, breathwork, and active recovery.</p></div><span class="program-link">Inspect Program →</span></div>
+        </article>
+        <article class="card program-card" data-reveal data-prog="strength">
+          <div class="program-thumb"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=700&q=80" alt="Strength training"><span class="program-tag">Power</span></div>
+          <div class="program-body"><div><h3>Strength Training</h3><p>Core stability, barbell fundamentals, and functional power.</p></div><span class="program-link">Inspect Program →</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goals + AI Motion Studio Trigger -->
+  <section id="goals" class="alt-bg">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">AI Motion Studio Demonstrations</div>
+        <h2>Weight Gain <span>&amp;</span> Weight Loss</h2>
+        <p>Click either goal to launch the interactive 16-exercise AI Motion Studio with joint angles, muscle focus, and voice cues.</p>
+      </div>
+      <div class="grid gainloss">
+        <article class="card goal-card" data-reveal="left" data-goal="gain">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=80" alt="Weight Gain">
+          <h3>Weight Gain</h3>
+          <p>Strength and muscle-building compound workout demonstrations.</p>
+          <button class="btn" type="button">Explore Workouts →</button>
+        </article>
+        <article class="card goal-card" data-reveal="right" data-goal="loss">
+          <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1000&q=80" alt="Weight Loss">
+          <h3>Weight Loss</h3>
+          <p>Cardio, HIIT, and full-body conditioning demonstrations.</p>
+          <button class="btn" type="button">Explore Workouts →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Trainers -->
+  <section id="trainers">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Certified Coaching Team</div>
+        <h2>Meet Our <span>Trainers</span></h2>
+        <p>Loaded dynamically from the gym backend. Book a 1-on-1 personal training session directly.</p>
+      </div>
+      <div class="grid grid-auto" id="trainersGrid">
+        <div class="card trainer-card"><div class="skeleton" style="height:120px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="alt-bg">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Inside GYM 360</div>
+        <h2>Fitness <span>Gallery</span></h2>
+        <p>Filter by training zone and click any photo to view full-screen.</p>
+      </div>
+      <div class="filter-tabs" data-reveal>
+        <button class="tab-btn active" data-filter="all">All Zones</button>
+        <button class="tab-btn" data-filter="strength">Strength Floor</button>
+        <button class="tab-btn" data-filter="cardio">Cardio &amp; Conditioning</button>
+      </div>
+      <div class="grid gallery" id="galleryGrid">
+        <div class="card gallery-item" data-cat="strength" data-lightbox="0">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Gym interior">
+          <div class="gallery-overlay"><span>Main Free-Weights Arena</span><b>⤢</b></div>
+        </div>
+        <div class="card gallery-item" data-cat="cardio" data-lightbox="1">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="Workout">
+          <div class="gallery-overlay"><span>Functional &amp; Conditioning</span><b>⤢</b></div>
+        </div>
+        <div class="card gallery-item" data-cat="strength" data-lightbox="2">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80" alt="Strength training">
+          <div class="gallery-overlay"><span>Barbell &amp; Squat Zone</span><b>⤢</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule & BMI -->
+  <section id="schedule">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Plan your week</div>
+        <h2>Workout <span>Schedule &amp; BMI</span></h2>
+        <p>Click any day below to reserve or cancel your group training slot.</p>
+      </div>
+      <div class="schedule-wrap">
+        <div class="card schedule" data-reveal="left" id="scheduleList"></div>
+        <div class="card bmi" id="bmi" data-reveal="right">
+          <h3>BMI &amp; Fitness Calculator</h3>
+          <p class="muted" style="font-size:13.5px;margin-bottom:10px">Instant screening scale + estimated daily maintenance calories.</p>
+          <label for="height">Height (cm)</label>
+          <input class="field" id="height" type="number" min="50" max="250" placeholder="e.g. 172">
+          <label for="weight">Weight (kg)</label>
+          <input class="field" id="weight" type="number" min="15" max="300" placeholder="e.g. 68">
+          <button class="btn" style="width:100%" id="calcBmiBtn">Calculate BMI</button>
+          <div class="result" id="bmiResult" aria-live="polite">
+            <div id="bmiText">Your BMI score and category will appear here.</div>
+            <div class="bmi-meter"><div class="bmi-pointer" id="bmiPointer"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">
+              <span>&lt;18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>30+</span>
+            </div>
+          </div>
+          <small class="muted" style="display:block;margin-top:8px">BMI is a general screening measure, not a medical diagnosis.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Membership Plans -->
+  <section id="membership" class="alt-bg">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Dynamic Pricing from Backend</div>
+        <h2>Membership <span>Plans</span></h2>
+        <p>Switch between monthly and annual billing (20% off), or book a 7-day free trial.</p>
+        <div class="billing-toggle">
+          <span style="font-size:13px;font-weight:700">Monthly</span>
+          <button class="switch" id="billingSwitch" aria-label="Toggle annual billing"></button>
+          <span style="font-size:13px;font-weight:700">Annual</span>
+          <span class="save-pill">SAVE 20%</span>
+        </div>
+      </div>
+      <div class="grid plans" id="plansGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dynamic Shop & Services -->
+  <section id="shop">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Live Synchronized Catalog</div>
+        <h2>Shop &amp; <span>Services</span></h2>
+        <p>Food supplements, gym equipment, and all active club services (Steam, Sauna, Yoga, Zumba, CrossFit, PT &amp; custom add-ons) synced with Admin.</p>
+      </div>
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-shop-filter="all">All</button>
+        <button class="tab-btn" data-shop-filter="Food">Food &amp; Nutrition</button>
+        <button class="tab-btn" data-shop-filter="Equipment">Equipment</button>
+        <button class="tab-btn" data-shop-filter="Service">Services &amp; Classes</button>
+      </div>
+      <div class="grid grid-auto" id="gymCatalog"></div>
+    </div>
+  </section>
+
+  <!-- Registration, Checkout & Enquiries -->
+  <section id="contact" class="alt-bg">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Get started today</div>
+        <h2>Join <span>GYM 360</span></h2>
+        <p>Registrations sync to Member Management; enquiries sync straight into the CRM Lead Pipeline.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card contact-box" data-reveal="left">
+          <h3>Online Member / Trial Registration</h3>
+          <form id="regForm">
+            <input class="field" id="regName" required placeholder="Full name">
+            <input class="field" id="regEmail" required type="email" placeholder="Email address">
+            <input class="field" id="regPhone" required type="tel" placeholder="Phone number">
+            <select class="field" id="regGoal">
+              <option value="Strength & Muscle">Goal: Strength &amp; Muscle</option>
+              <option value="Weight Loss & Cardio">Goal: Weight Loss &amp; Cardio</option>
+              <option value="General Fitness">Goal: General Fitness</option>
+            </select>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:14px">
+              <input type="checkbox" id="regConsent" required style="margin-top:3px">
+              <span>I consent to GYM 360 storing my fitness profile &amp; health preferences securely under privacy controls.</span>
+            </label>
+            <button class="btn" type="submit" style="width:100%">Register Now →</button>
+          </form>
+        </div>
+
+        <div class="card contact-box" data-reveal="right">
+          <h3>Membership &amp; Order Checkout</h3>
+          <div class="checkout-summary" id="selectedPlanBox">
+            <div class="muted">No plan selected yet. Choose a Membership Plan above.</div>
+          </div>
+          <button class="btn" style="width:100%" id="openCheckoutBtn">Proceed to Checkout →</button>
+          <hr style="border-color:var(--border);margin:20px 0">
+          <h3>Quick CRM Enquiry</h3>
+          <form id="enqForm" style="margin-top:10px">
+            <input class="field" id="enqName" placeholder="Your name (optional)">
+            <input class="field" id="enqPhone" placeholder="Phone / WhatsApp number">
+            <input class="field" id="enqMsg" required placeholder="Ask about timings, trainers, or trial pass...">
+            <button class="btn sm outline" type="submit">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">Community &amp; Answers</div>
+        <h2>Member Stories <span>&amp; FAQ</span></h2>
+      </div>
+      <div class="grid grid-3" style="margin-bottom:28px">
+        <article class="card trainer-card"><strong>"Lost 8 kg in 14 weeks"</strong><p class="muted" style="margin-top:6px">“The South Indian meal planner and daily QR check-ins kept me consistent.” — Arun K.</p></article>
+        <article class="card trainer-card"><strong>"Steam &amp; Yoga booking is effortless"</strong><p class="muted" style="margin-top:6px">“Real-time slot capacity means no waiting at the desk.” — Priya S.</p></article>
+        <article class="card trainer-card"><strong>"Best multi-branch gym experience"</strong><p class="muted" style="margin-top:6px">“One digital pass works across Anna Nagar and Velachery.” — Diya N.</p></article>
+      </div>
+      <div class="grid" style="gap:12px" id="faqList">
+        <div class="card faq-item open"><div class="faq-q"><span>What are the gym timings?</span><span>+</span></div><div class="faq-a">Mon–Sat 5:30 AM – 10:30 PM, and Sundays 7:00 AM – 2:00 PM across branches.</div></div>
+        <div class="card faq-item"><div class="faq-q"><span>Can I freeze my membership when traveling?</span><span>+</span></div><div class="faq-a">Yes. Eligible monthly and annual plans can be frozen and resumed anytime from the Member Portal or Front Desk.</div></div>
+        <div class="card faq-item"><div class="faq-q"><span>How are online payments verified?</span><span>+</span></div><div class="faq-a">All Razorpay UPI, Card, and NetBanking payments are verified via server-side HMAC-SHA256 signature verification in Supabase Edge Functions.</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center">GYM<span>360</span></div>
+    <p style="margin-top:6px" data-i18n="brand_tagline">One Platform. Complete Gym Management.</p>
+    <p style="margin-top:10px;font-size:13px">© 2026 GYM 360 SaaS Platform · <a href="login.html" style="color:var(--primary)">Staff &amp; Admin Portals</a></p>
+  </div>
+</footer>
+
+<!-- Program Details Modal -->
+<div class="modal" id="programModal">
+  <div class="modal-box">
+    <button class="close" data-close-modal="programModal">×</button>
+    <div class="eyebrow" id="progTag">Program Details</div>
+    <h2 id="progTitle">Program</h2>
+    <p class="muted" id="progDesc"></p>
+    <div class="workout-list" id="progExercises"></div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="activateProgBtn">Activate in My Plan →</button>
+      <button class="btn outline" data-close-modal="programModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Goal & AI Motion Studio Modal -->
+<div class="modal" id="goalModal">
+  <div class="modal-box" style="max-width:740px">
+    <button class="close" data-close-modal="goalModal">×</button>
+    <div class="eyebrow">Interactive Workout Guide</div>
+    <h2 id="goalTitle">Workout options</h2>
+    <p class="muted" id="goalIntro"></p>
+    <div class="ai-demo-player" id="workoutDemoPlayer">
+      <div class="demo-topbar">
+        <div>
+          <strong id="demoWorkoutName" style="font-size:17px">Select a workout</strong>
+          <small id="demoWorkoutMeta" class="muted" style="display:block;font-size:12px">Click any workout below to watch its live form demo</small>
+        </div>
+        <span class="ai-live-badge"><i></i> AI Motion Studio</span>
+      </div>
+      <div class="demo-stage">
+        <canvas id="workoutDemoCanvas" width="680" height="270"></canvas>
+        <div class="demo-hud">
+          <div class="demo-hud-left">
+            <span class="demo-phase" id="demoPhaseLabel">READY</span>
+            <div class="demo-tension-wrap"><span>TENSION</span><div class="demo-tension-bar"><div class="demo-tension-fill" id="demoTensionFill"></div></div></div>
+          </div>
+          <div class="demo-hud-right">
+            <span class="demo-breath" id="demoBreathLabel">INHALE</span>
+            <span class="demo-reps" id="demoRepLabel">Loop #1</span>
+          </div>
+        </div>
+        <div class="demo-caption-bar"><b>LIVE CUE</b><span id="demoLiveCue">Maintain controlled posture and steady breathing.</span></div>
+      </div>
+      <div class="demo-scrubber-wrap"><input class="demo-scrubber" id="demoScrubber" type="range" min="0" max="100" value="0" aria-label="Scrub animation frame"></div>
+      <div class="demo-controls">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="demoPlayBtn">❚❚ Pause</button>
+          <div class="demo-toggles">
+            <button type="button" class="overlay-btn active" data-layer="atlas">🏋️ Human Studio</button>
+            <button type="button" class="overlay-btn" data-layer="heat">🔥 Muscle Focus</button>
+            <button type="button" class="overlay-btn" data-layer="angles">🎯 Angles</button>
+            <button type="button" class="overlay-btn" data-layer="trail">✨ Trail</button>
+            <button type="button" class="overlay-btn" data-layer="voice">🔊 Voice</button>
+          </div>
+        </div>
+        <div class="speed-group">
+          <span class="muted" style="font-size:12px">Speed:</span>
+          <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
+          <button type="button" class="speed-btn active" data-speed="1">1x</button>
+          <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+        </div>
+      </div>
+      <div class="demo-guide"><strong style="font-size:13px;color:#fff">How to Perform (Form Cues):</strong><ul class="demo-steps" id="demoStepsList"></ul></div>
+    </div>
+    <div class="workout-list" id="workoutList"></div>
+    <p class="muted" style="font-size:12px;margin-top:14px">General exercise demonstrations only — not a medical prescription.</p>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal" id="lightboxModal">
+  <div class="modal-box" style="max-width:780px;padding:18px">
+    <button class="close" data-close-modal="lightboxModal">×</button>
+    <img id="lightboxImg" src="" alt="Gallery preview" style="width:100%;max-height:62vh;object-fit:cover;border-radius:12px;display:block">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+      <strong id="lightboxCaption">Photo</strong>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm outline" id="prevPhotoBtn">← Prev</button>
+        <button class="btn sm outline" id="nextPhotoBtn">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Personal Fitness Profile Modal -->
+<div class="modal" id="profileModal">
+  <div class="modal-box" style="max-width:600px">
+    <button class="close" data-close-modal="profileModal">×</button>
+    <div class="eyebrow">Personal fitness profile</div>
+    <h2>Build Your Fitness Plan</h2>
+    <form id="profileForm">
+      <label for="memberName">Name</label>
+      <input class="field" id="memberName" required placeholder="Your name">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div><label for="memberAge">Age</label><input class="field" id="memberAge" type="number" min="1" max="100" required placeholder="24"></div>
+        <div><label for="memberHeight">Height (cm)</label><input class="field" id="memberHeight" type="number" min="50" max="250" required placeholder="172"></div>
+        <div><label for="memberWeight">Weight (kg)</label><input class="field" id="memberWeight" type="number" min="10" max="350" step="0.1" required placeholder="68"></div>
+      </div>
+      <label for="fitnessGoal">Your goal</label>
+      <select class="field" id="fitnessGoal">
+        <option value="auto">Suggest based on my details</option>
+        <option value="gain">Build strength / muscle</option>
+        <option value="loss">Improve fitness / reduce body fat</option>
+        <option value="maintain">Maintain fitness</option>
+      </select>
+      <button class="btn" type="submit" style="width:100%">Generate My Workout Plan</button>
+    </form>
+    <div id="fitnessRecommendation" class="result hidden" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<!-- Checkout & Cart Modal -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box" style="max-width:500px">
+    <button class="close" data-close-modal="checkoutModal">×</button>
+    <div class="eyebrow" id="checkoutEyebrow">Secure Checkout</div>
+    <h2 id="checkoutHeading">Complete Your Order</h2>
+    <div class="checkout-summary" id="checkoutModalSummary"></div>
+    <form id="checkoutForm">
+      <input class="field" id="checkoutName" required placeholder="Full name">
+      <input class="field" id="checkoutEmail" type="email" required placeholder="Email address">
+      <input class="field" id="checkoutPhone" type="tel" required placeholder="Phone number">
+      <input class="field" id="checkoutCoupon" placeholder="Coupon code (optional, e.g. FIT20)">
+      <div class="pay-methods">
+        <button type="button" class="pay-opt active" data-pay="razorpay_upi">UPI / Razorpay</button>
+        <button type="button" class="pay-opt" data-pay="razorpay_card">Card</button>
+        <button type="button" class="pay-opt" data-pay="cash">Pay at Desk</button>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Confirm &amp; Pay →</button>
+    </form>
+    <p class="muted" id="checkoutDisclaimer" style="font-size:11.5px;margin-top:10px"></p>
+  </div>
+</div>
+
+<!-- Service Slot Booking Modal -->
+<div class="modal" id="bookingModal">
+  <div class="modal-box" style="max-width:460px">
+    <button class="close" data-close-modal="bookingModal">×</button>
+    <div class="eyebrow">Real-Time Slot Reservation</div>
+    <h2 id="bkServiceName">Book Service</h2>
+    <p class="muted" id="bkServiceMeta"></p>
+    <form id="serviceBookingForm" style="margin-top:14px">
+      <input class="field" id="bkCustName" required placeholder="Your full name">
+      <input class="field" id="bkCustEmail" type="email" required placeholder="Email address">
+      <input class="field" id="bkDate" type="date" required>
+      <select class="field" id="bkSlot">
+        <option value="06:30">06:30 AM</option>
+        <option value="08:00">08:00 AM</option>
+        <option value="17:30">05:30 PM</option>
+        <option value="19:00">07:00 PM</option>
+      </select>
+      <button class="btn" type="submit" style="width:100%">Reserve Slot →</button>
+    </form>
+  </div>
+</div>
+
+<!-- WhatsApp & AI Fitness Chatbot -->
+<a class="wa-fab" id="waFab" href="https://wa.me/919876543210?text=Hi%20GYM%20360%2C%20I%20would%20like%20to%20know%20about%20memberships." target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <span>GYM 360 AI Assistant</span>
+    <button style="background:none;border:0;color:var(--primary-ink);font-size:20px" id="closeChatBtn">×</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Vanakkam! Ask me about membership pricing, timings, trainers, Steam/Yoga services, or bookings.</div>
+  </div>
+  <div class="chat-chips">
+    <button class="chip" data-chip="What are the membership plans?">Plans</button>
+    <button class="chip" data-chip="What services are available?">Services</button>
+    <button class="chip" data-chip="Who are the trainers?">Trainers</button>
+  </div>
+  <form class="chat-send" id="chatForm">
+    <input id="chatInput" placeholder="Ask GYM 360 AI..." required>
+    <button class="btn sm" type="submit">Send</button>
+  </form>
+</div>
+<button class="chat-toggle" id="chatToggleBtn" aria-label="Open AI chat">💬</button>
+
+<script type="module" src="assets/js/landing.js"></script>
+</body>
+</html>

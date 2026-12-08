@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Receptionist Desk — GYM 360</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'receptionist',
+      roleTitleKey: 'role_receptionist',
+      navItems: [
+        { id: 'attendance', label: 'Check-In & Visitor Desk', labelKey: 'menu_attendance', icon: 'qr-code' },
+        { id: 'crm', label: 'Walk-In & Trial Leads', labelKey: 'menu_crm', icon: 'target' },
+        { id: 'members', label: 'Member Registration', labelKey: 'menu_members', icon: 'users' },
+        { id: 'memberships', label: 'Renewals & Plans', labelKey: 'menu_memberships', icon: 'credit-card' },
+        { id: 'bookings', label: 'Appointments & Slots', labelKey: 'menu_bookings', icon: 'calendar' },
+        { id: 'lockers', label: 'Locker Desk', labelKey: 'menu_lockers', icon: 'lock' },
+        { id: 'commerce', label: 'POS & Receipts', labelKey: 'menu_commerce', icon: 'shopping-bag' }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Local credentials; keep the public configuration template.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local dependencies, caches, and tooling state.
+node_modules/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

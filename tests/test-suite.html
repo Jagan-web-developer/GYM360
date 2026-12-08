@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GYM 360 — Browser Test Suite</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body style="padding:28px;max-width:900px;margin:auto">
+  <div class="panel-card">
+    <div class="toolbar">
+      <div>
+        <h2 style="margin:0">GYM 360 Browser Verification Runner</h2>
+        <small class="muted">Runs live ES module tests for Financial Math, Tenant Isolation, Negative Stock, Capacity Overflow, Duplicate Check-in, and CRM Lead Conversion.</small>
+      </div>
+      <button class="btn-primary" id="runTestsBtn">Run All Tests</button>
+    </div>
+    <div id="results" style="display:grid;gap:8px;margin-top:16px"></div>
+  </div>
+  <script type="module">
+    import { esc, addMoney, calcGstBreakdown, generateQRSvg } from '../assets/js/export-utils.js';
+    import { readSandbox, resetSandbox } from '../assets/js/supabase-client.js';
+    import { checkInMember, placeProductOrder, bookServiceSlot, convertLeadToMember, filterTenantRows } from '../modules/api.js';
+
+    async function runAll() {
+      const out = document.getElementById('results');
+      out.innerHTML = '';
+      const cases = [
+        ['Decimal-safe Financial Math & GST', () => {
+          if (addMoney(0.1, 0.2) !== 0.3) throw new Error('Float drift');
+          if (calcGstBreakdown(1000, 18).total !== 1180) throw new Error('GST mismatch');
+        }],
+        ['XSS Output Escaping', () => {
+          if (esc('<script>').includes('<script>')) throw new Error('Unescaped tag');
+        }],
+        ['Multi-Tenant Data Isolation', () => {
+          resetSandbox();
+          const vis = filterTenantRows(readSandbox().members, { role: 'gym_admin', gym_id: 'gym-1' }, '');
+          if (vis.some((m) => m.gym_id === 'gym-2')) throw new Error('Tenant leak');
+        }],
+        ['Atomic Purchase Blocks Negative Stock', async () => {
+          resetSandbox();
+          await placeProductOrder({ gymId: 'gym-1', branchId: 'br-1', customerName: 'T1', channel: 'pos', fulfillment: 'pickup', paymentMethod: 'upi', items: [{ product_id: 'pr-1', qty: 2 }] });
+          let blocked = false;
+          try { await placeProductOrder({ gymId: 'gym-1', branchId: 'br-1', customerName: 'T2', channel: 'pos', fulfillment: 'pickup', paymentMethod: 'upi', items: [{ product_id: 'pr-1', qty: 999 }] }); } catch { blocked = true; }
+          if (!blocked) throw new Error('Negative stock not blocked');
+        }],
+        ['Atomic Booking Prevents Duplicates & Overflow', async () => {
+          resetSandbox();
+          const b1 = await bookServiceSlot({ gymId: 'gym-1', branchId: 'br-1', serviceId: 'srv-8', customerName: 'A', customerEmail: 'a@x.com', date: '2026-12-10', slotTime: '09:00' });
+          if (b1.booking.status !== 'confirmed') throw new Error('Expected confirmed');
+          const b2 = await bookServiceSlot({ gymId: 'gym-1', branchId: 'br-1', serviceId: 'srv-8', customerName: 'B', customerEmail: 'b@x.com', date: '2026-12-10', slotTime: '09:00' });
+          if (b2.booking.status !== 'waitlisted') throw new Error('Expected waitlisted at capacity');
+        }],
+        ['Attendance Blocks Expired & Duplicate Check-In', async () => {
+          resetSandbox();
+          const ok = await checkInMember({ gymId: 'gym-1', branchId: 'br-1', identifier: 'GYM001', method: 'qr' });
+          if (!ok.allowed) throw new Error('Expected GYM001 allowed');
+          const dup = await checkInMember({ gymId: 'gym-1', branchId: 'br-1', identifier: 'GYM001', method: 'qr' });
+          if (dup.allowed) throw new Error('Expected duplicate blocked');
+          const exp = await checkInMember({ gymId: 'gym-1', branchId: 'br-2', identifier: 'GYM003', method: 'member_code' });
+          if (exp.allowed) throw new Error('Expected expired denied');
+        }],
+        ['Lead Conversion Without Duplicate Member', async () => {
+          resetSandbox();
+          const c1 = await convertLeadToMember('ld-1', 'gym-1');
+          const c2 = await convertLeadToMember('ld-1', 'gym-1');
+          if (c1.reused || !c2.reused) throw new Error('Duplicate member created');
+        }],
+        ['QR SVG Generator', () => {
+          if (!generateQRSvg('GYM360:GYM001').includes('<rect')) throw new Error('Invalid QR SVG');
+        }]
+      ];
+
+      for (const [name, fn] of cases) {
+        try {
+          await fn();
+          out.innerHTML += `<div class="badge success">PASS · ${esc(name)}</div>`;
+        } catch (err) {
+          out.innerHTML += `<div class="badge danger">FAIL · ${esc(name)}: ${esc(err.message)}</div>`;
+        }
+      }
+    }
+    document.getElementById('runTestsBtn').onclick = runAll;
+    runAll();
+  </script>
+</body>
+</html>

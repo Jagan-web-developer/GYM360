@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gym Admin — GYM 360 SaaS</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'gym_admin',
+      roleTitleKey: 'role_gym_admin',
+      navItems: [
+        { id: 'overview', label: 'Overview', labelKey: 'menu_overview', icon: 'layout-dashboard' },
+        { id: 'branches', label: 'Branches', labelKey: 'menu_branches', icon: 'git-branch' },
+        { id: 'members', label: 'Members', labelKey: 'menu_members', icon: 'users' },
+        { id: 'memberships', label: 'Memberships', labelKey: 'menu_memberships', icon: 'credit-card' },
+        { id: 'attendance', label: 'Attendance & QR', labelKey: 'menu_attendance', icon: 'qr-code' },
+        { id: 'crm', label: 'CRM & Leads', labelKey: 'menu_crm', icon: 'target' },
+        { id: 'trainers', label: 'Trainers', labelKey: 'menu_trainers', icon: 'award' },
+        { id: 'workouts', label: 'Workouts', labelKey: 'menu_workouts', icon: 'dumbbell' },
+        { id: 'diet', label: 'Diet & Nutrition', labelKey: 'menu_diet', icon: 'utensils' },
+        { id: 'assessments', label: 'Body Progress', labelKey: 'menu_assessments', icon: 'activity' },
+        { id: 'commerce', label: 'E-Commerce & POS', labelKey: 'menu_commerce', icon: 'shopping-bag' },
+        { id: 'inventory', label: 'Inventory & Suppliers', labelKey: 'menu_inventory', icon: 'boxes' },
+        { id: 'services', label: 'Services & Bookings', labelKey: 'menu_services', icon: 'sparkles' },
+        { id: 'equipment', label: 'Equipment', labelKey: 'menu_equipment', icon: 'wrench' },
+        { id: 'lockers', label: 'Lockers', labelKey: 'menu_lockers', icon: 'lock' },
+        { id: 'finance', label: 'Billing & Accounts', labelKey: 'menu_finance', icon: 'indian-rupee' },
+        { id: 'payroll', label: 'Staff & Payroll', labelKey: 'menu_payroll', icon: 'wallet' },
+        { id: 'comms', label: 'Comms & Referrals', labelKey: 'menu_comms', icon: 'message-square' },
+        { id: 'ai', label: 'AI Intelligence', labelKey: 'menu_ai', icon: 'cpu' },
+        { id: 'reports', label: 'Reports & Exports', labelKey: 'menu_reports', icon: 'file-spreadsheet' }
+      ]
+    });
+  </script>
+</body>
+</html>

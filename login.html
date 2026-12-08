@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — GYM 360 SaaS</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body class="auth-page">
+  <div class="toast-stack" id="toastStack"></div>
+  <main class="auth-shell">
+    <section class="auth-side">
+      <div>
+        <a href="index.html" style="color:#b5f65b;font-weight:700;font-size:13px">← Back to Website</a>
+        <h1 class="display-font" style="font-size:48px;margin:18px 0 6px">GYM<span style="color:#b5f65b">360</span></h1>
+        <p style="color:#9eb0a2;margin:0">One Platform. Complete Gym Management.</p>
+      </div>
+
+      <div style="margin:24px 0">
+        <div class="badge" id="authModeBadge">Checking backend status...</div>
+        <h3 style="margin:14px 0 6px;font-size:15px">Quick Role Access (Sandbox Preview)</h3>
+        <p style="font-size:12.5px;color:#9eb0a2;margin:0 0 8px">Inspect any of the 9 role-isolated dashboards immediately when Supabase is in Sandbox Mode:</p>
+        <div class="role-grid" id="roleQuickGrid"></div>
+      </div>
+
+      <small style="color:#9eb0a2">Role permissions &amp; tenant isolation are enforced by Supabase RLS in production.</small>
+    </section>
+
+    <section class="auth-form-pane">
+      <h2 style="margin:0 0 6px">Sign In</h2>
+      <p class="muted" style="font-size:13.5px;margin:0 0 18px">Enter your credentials or sign in with one-time email OTP.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email Address</label>
+        <input class="auth-field" id="loginEmail" type="email" required placeholder="you@gym360.example">
+        <label for="loginPass">Password</label>
+        <input class="auth-field" id="loginPass" type="password" required placeholder="••••••••">
+        <button class="btn-primary" type="submit" style="width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--primary-ink);font-weight:800;cursor:pointer">Sign In →</button>
+      </form>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-ghost" type="button" id="otpLoginBtn" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel-2);color:var(--text);cursor:pointer">Send Email OTP</button>
+        <a href="forgot-password.html" style="align-self:center;font-size:13px;color:var(--primary)">Forgot password?</a>
+      </div>
+
+      <p class="muted" style="font-size:13px;margin-top:22px">New member or gym owner? <a href="register.html" style="color:var(--primary);font-weight:700">Create account →</a></p>
+    </section>
+  </main>
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

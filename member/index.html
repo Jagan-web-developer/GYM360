@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Member Portal — GYM 360</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'member',
+      roleTitleKey: 'role_member',
+      navItems: [
+        { id: 'overview', label: 'My Digital Card & Hub', labelKey: 'menu_my_card', icon: 'qr-code' },
+        { id: 'my_workouts', label: 'My Workouts', labelKey: 'menu_my_workouts', icon: 'dumbbell' },
+        { id: 'my_diet', label: 'My Diet & Water', labelKey: 'menu_my_diet', icon: 'utensils' },
+        { id: 'my_progress', label: 'Progress & Attendance', labelKey: 'menu_my_progress', icon: 'activity' },
+        { id: 'my_bookings', label: 'My Bookings', labelKey: 'menu_my_bookings', icon: 'calendar' },
+        { id: 'my_orders', label: 'Shop & Invoices', labelKey: 'menu_my_orders', icon: 'shopping-bag' },
+        { id: 'ai', label: 'AI Fitness & Posture', labelKey: 'menu_ai', icon: 'cpu' },
+        { id: 'comms', label: 'Support & Referrals', labelKey: 'menu_my_support', icon: 'life-buoy' }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Branch Manager — GYM 360</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'branch_manager',
+      roleTitleKey: 'role_branch_manager',
+      navItems: [
+        { id: 'overview', label: 'Branch Overview', labelKey: 'menu_overview', icon: 'layout-dashboard' },
+        { id: 'members', label: 'Branch Members', labelKey: 'menu_members', icon: 'users' },
+        { id: 'memberships', label: 'Memberships', labelKey: 'menu_memberships', icon: 'credit-card' },
+        { id: 'attendance', label: 'Attendance & QR', labelKey: 'menu_attendance', icon: 'qr-code' },
+        { id: 'crm', label: 'CRM & Leads', labelKey: 'menu_crm', icon: 'target' },
+        { id: 'services', label: 'Services & Bookings', labelKey: 'menu_services', icon: 'sparkles' },
+        { id: 'equipment', label: 'Equipment', labelKey: 'menu_equipment', icon: 'wrench' },
+        { id: 'lockers', label: 'Lockers', labelKey: 'menu_lockers', icon: 'lock' },
+        { id: 'inventory', label: 'Branch Stock', labelKey: 'menu_inventory', icon: 'boxes' },
+        { id: 'ai', label: 'Branch AI Insights', labelKey: 'menu_ai', icon: 'cpu' },
+        { id: 'reports', label: 'Branch Reports', labelKey: 'menu_reports', icon: 'bar-chart-3' }
+      ]
+    });
+  </script>
+</body>
+</html>

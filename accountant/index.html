@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Accountant Portal — GYM 360</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'accountant',
+      roleTitleKey: 'role_accountant',
+      navItems: [
+        { id: 'finance', label: 'Billing, GST & P&L', labelKey: 'menu_finance', icon: 'indian-rupee' },
+        { id: 'payroll', label: 'Staff Payroll & Payslips', labelKey: 'menu_payroll', icon: 'wallet' },
+        { id: 'overview', label: 'Financial KPIs', labelKey: 'menu_overview', icon: 'layout-dashboard' },
+        { id: 'reports', label: 'Financial Exports', labelKey: 'menu_reports', icon: 'file-spreadsheet' }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Super Admin — GYM 360 SaaS</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'super_admin',
+      roleTitleKey: 'role_super_admin',
+      navItems: [
+        { id: 'overview', label: 'SaaS Overview', labelKey: 'menu_overview', icon: 'shield-check' },
+        { id: 'gyms', label: 'Gyms & Approvals', labelKey: 'menu_gyms', icon: 'building-2' },
+        { id: 'saas_plans', label: 'SaaS Plans & Limits', labelKey: 'menu_saas_plans', icon: 'layers' },
+        { id: 'comms', label: 'Support & Notifications', labelKey: 'menu_support_saas', icon: 'life-buoy' },
+        { id: 'audit', label: 'Audit & Backups', labelKey: 'menu_audit', icon: 'file-clock' },
+        { id: 'reports', label: 'Platform Reports', labelKey: 'menu_reports', icon: 'bar-chart-3' }
+      ]
+    });
+  </script>
+</body>
+</html>

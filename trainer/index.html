@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trainer Panel — GYM 360</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'trainer',
+      roleTitleKey: 'role_trainer',
+      navItems: [
+        { id: 'trainers', label: 'Trainer Hub & Earnings', labelKey: 'menu_overview', icon: 'award' },
+        { id: 'members', label: 'Assigned Members', labelKey: 'menu_members', icon: 'users' },
+        { id: 'workouts', label: 'Workout Builder & Timer', labelKey: 'menu_workouts', icon: 'dumbbell' },
+        { id: 'diet', label: 'Diet & Nutrition', labelKey: 'menu_diet', icon: 'utensils' },
+        { id: 'assessments', label: 'Body Assessments', labelKey: 'menu_assessments', icon: 'activity' },
+        { id: 'bookings', label: 'Training Calendar', labelKey: 'menu_bookings', icon: 'calendar' },
+        { id: 'attendance', label: 'Trainer Attendance', labelKey: 'menu_attendance', icon: 'qr-code' },
+        { id: 'ai', label: 'AI Workout & Diet', labelKey: 'menu_ai', icon: 'cpu' }
+      ]
+    });
+  </script>
+</body>
+</html>

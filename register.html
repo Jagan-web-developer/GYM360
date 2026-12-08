@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Register — GYM 360 SaaS</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body class="auth-page">
+  <div class="toast-stack" id="toastStack"></div>
+  <main class="auth-shell">
+    <section class="auth-side">
+      <div>
+        <a href="index.html" style="color:#b5f65b;font-weight:700;font-size:13px">← Back to Website</a>
+        <h1 class="display-font" style="font-size:48px;margin:18px 0 6px">GYM<span style="color:#b5f65b">360</span></h1>
+        <p style="color:#9eb0a2">Register as a Gym Member or onboard your Gym Organization onto the SaaS platform.</p>
+      </div>
+      <div class="badge">Multi-Tenant SaaS Onboarding</div>
+    </section>
+
+    <section class="auth-form-pane">
+      <h2 style="margin:0 0 6px">Create Account</h2>
+      <p class="muted" style="font-size:13.5px;margin:0 0 18px">Verify your email to activate your portal.</p>
+
+      <form id="registerForm">
+        <label for="regAccountType">Account Type</label>
+        <select class="auth-field" id="regAccountType">
+          <option value="member">Gym Member / Customer</option>
+          <option value="gym_admin">Gym Owner (Register New Gym Tenant)</option>
+        </select>
+        <div id="gymNameWrap" class="hidden">
+          <label for="regGymName">Gym / Club Name</label>
+          <input class="auth-field" id="regGymName" placeholder="e.g. Apex Fitness Studio">
+        </div>
+        <label for="regFullName">Full Name</label>
+        <input class="auth-field" id="regFullName" required placeholder="Full name">
+        <label for="regPhone">Phone Number</label>
+        <input class="auth-field" id="regPhone" type="tel" required placeholder="+91 98765 43210">
+        <label for="regEmail">Email Address</label>
+        <input class="auth-field" id="regEmail" type="email" required placeholder="you@example.com">
+        <label for="regPass">Password (min 8 chars)</label>
+        <input class="auth-field" id="regPass" type="password" minlength="8" required placeholder="Create strong password">
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);margin-bottom:14px">
+          <input type="checkbox" required style="margin-top:2px">
+          <span>I agree to secure storage of my profile and consent to fitness tracking policies.</span>
+        </label>
+        <button type="submit" style="width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--primary-ink);font-weight:800;cursor:pointer">Create Account →</button>
+      </form>
+      <p class="muted" style="font-size:13px;margin-top:18px">Already registered? <a href="login.html" style="color:var(--primary);font-weight:700">Sign in →</a></p>
+    </section>
+  </main>
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

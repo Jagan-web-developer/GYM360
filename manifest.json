@@ -1,0 +1,24 @@
+{
+  "name": "GYM 360 — Complete Gym Management SaaS",
+  "short_name": "GYM 360",
+  "description": "One Platform. Complete Gym Management. Multi-tenant AI-powered gym management SaaS and member portal.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101411",
+  "theme_color": "#b5f65b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

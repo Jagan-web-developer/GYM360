@@ -1,0 +1,135 @@
+:root {
+  --bg: #101411;
+  --bg-alt: #151b16;
+  --panel: #191f1b;
+  --panel-2: #222c24;
+  --glass: rgba(25, 31, 27, 0.78);
+  --primary: #b5f65b;
+  --primary-dark: #78b82c;
+  --primary-glow: rgba(181, 246, 91, 0.34);
+  --primary-ink: #101908;
+  --text: #eef5ef;
+  --muted: #9eb0a2;
+  --border: rgba(238, 245, 239, 0.09);
+  --border-strong: rgba(238, 245, 239, 0.18);
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #38bdf8;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --red: var(--primary);
+  --red-dark: var(--primary-dark);
+  --red-glow: var(--primary-glow);
+  --white: var(--text);
+  --green: var(--success);
+  --amber: var(--warning);
+}
+
+body.light-mode {
+  --bg: #f1f6f0;
+  --bg-alt: #e7efe6;
+  --panel: #ffffff;
+  --panel-2: #f4f8f3;
+  --glass: rgba(255, 255, 255, 0.86);
+  --primary: #5ea314;
+  --primary-dark: #427808;
+  --primary-glow: rgba(94, 163, 20, 0.25);
+  --primary-ink: #ffffff;
+  --text: #111b13;
+  --muted: #526455;
+  --border: rgba(17, 27, 19, 0.1);
+  --border-strong: rgba(17, 27, 19, 0.2);
+  --shadow-card: 0 14px 30px rgba(17, 27, 19, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.display-font { font-family: 'Bebas Neue', 'Inter', sans-serif; letter-spacing: 0.04em; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel-2);
+  border-radius: var(--radius-sm);
+  min-height: 18px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(181, 246, 91, 0.12), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700;
+  background: rgba(181, 246, 91, 0.14);
+  color: var(--primary);
+  border: 1px solid rgba(181, 246, 91, 0.35);
+}
+.badge.success { background: rgba(34, 197, 94, 0.15); color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
+.badge.warning { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+.badge.danger { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+.badge.info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+
+.toast-stack {
+  position: fixed; top: 82px; right: 20px; z-index: 250;
+  display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  min-width: 260px; max-width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  color: var(--text);
+  padding: 13px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  font-size: 13.5px;
+  animation: toastSlideIn 0.32s var(--ease-spring) forwards;
+}
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--danger); }
+.toast.warning { border-left-color: var(--warning); }
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(30px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

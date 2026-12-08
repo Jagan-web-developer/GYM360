@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff Portal — GYM 360</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <script type="module">
+    import { launchPortal } from '../modules/router.js';
+    launchPortal({
+      requiredRole: 'staff',
+      roleTitleKey: 'role_staff',
+      navItems: [
+        { id: 'attendance', label: 'Shift & Check-In', labelKey: 'menu_attendance', icon: 'qr-code' },
+        { id: 'equipment', label: 'Equipment Maintenance', labelKey: 'menu_equipment', icon: 'wrench' },
+        { id: 'lockers', label: 'Lockers', labelKey: 'menu_lockers', icon: 'lock' },
+        { id: 'payroll', label: 'My Shifts & Payslips', labelKey: 'menu_payroll', icon: 'wallet' },
+        { id: 'comms', label: 'Announcements & Tickets', labelKey: 'menu_comms', icon: 'message-square' }
+      ]
+    });
+  </script>
+</body>
+</html>
